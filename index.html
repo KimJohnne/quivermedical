@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Quiver Medical Centre — Your Trusted Family Clinic, Lavington Nairobi</title>
+<meta name="description" content="Compassionate, expert medical care in Lavington, Nairobi. Dr. Willis and team. GP consultations, psychiatry, lab diagnostics, home visits & in-house pharmacy. NHIF accepted. Open 7 days."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ===== ROOT ===== */
+:root{
+  --teal:#147a6e;
+  --teal-d:#0e5c52;
+  --teal-l:#1a9688;
+  --teal-pale:#e8f5f2;
+  --teal-pale2:#d0ede8;
+  --sage:#e8f5f2;
+  --white:#ffffff;
+  --off:#f7fbfa;
+  --ink:#0d2926;
+  --ink2:#1e3d39;
+  --muted:#5a7a76;
+  --muted-l:#7a9e9a;
+  --border:rgba(20,122,110,.12);
+  --border-l:rgba(20,122,110,.07);
+  --ff:'Instrument Serif',serif;
+  --fs:'Outfit',sans-serif;
+  --fm:'Inconsolata',monospace;
+  --nav:68px;
+  --r:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fs);background:var(--white);color:var(--ink);overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--fs);border:none;outline:none}
+ul{list-style:none}
+::selection{background:var(--teal);color:#fff}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--teal)}
+
+/* ===== NAV ===== */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav);transition:all .3s ease;
+}
+#nav.scrolled{
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 var(--border),0 4px 24px rgba(20,122,110,.06);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:var(--nav);padding:0 56px;
+}
+.nav-logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+.nav-cross{
+  width:34px;height:34px;background:var(--teal);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  position:relative;
+}
+.nav-cross::before,.nav-cross::after{
+  content:'';position:absolute;background:#fff;border-radius:2px;
+}
+.nav-cross::before{width:3px;height:18px}
+.nav-cross::after{width:18px;height:3px}
+.nav-wordmark{}
+.nw-main{font-family:var(--ff);font-size:18px;color:var(--ink);display:block;line-height:1.1}
+.nw-sub{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);display:block}
+.nav-links{display:flex;list-style:none;gap:30px;align-items:center}
+.nav-links a{
+  font-family:var(--fm);font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);
+  transition:color .2s;cursor:pointer;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--teal)}
+.nav-appt{
+  background:var(--teal);color:#fff;
+  padding:10px 24px;font-family:var(--fm);font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;border-radius:100px;
+  transition:all .2s;cursor:pointer;
+}
+.nav-appt:hover{background:var(--teal-d);transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;padding:6px}
+.hbg span{display:block;width:22px;height:1.5px;background:var(--ink);transition:all .3s}
+.hbg.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.mobile-menu{
+  display:none;position:fixed;top:var(--nav);left:0;right:0;
+  background:rgba(255,255,255,.99);border-bottom:1px solid var(--border);
+  padding:28px 56px;z-index:999;flex-direction:column;gap:18px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--fm);font-size:11px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);cursor:pointer;
+  padding:8px 0;border-bottom:1px solid var(--border-l);
+}
+.mobile-menu a.mm-cta{color:var(--teal);border:none}
+
+/* WhatsApp Floating */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:900;
+  width:52px;height:52px;border-radius:50%;background:#25d366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;
+  transition:transform .2s;
+}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:26px;height:26px;fill:#fff}
+.wa-ring{
+  position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid rgba(37,211,102,.35);
+  animation:waring 2.2s ease-out infinite;
+}
+@keyframes waring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.65);opacity:0}}
+
+/* ===== PAGES ===== */
+.page{display:none}
+.page.active{display:block}
+
+/* ===== SCROLL REVEAL ===== */
+.sr{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.sr.in{opacity:1;transform:none}
+.sr.d1{transition-delay:.1s}
+.sr.d2{transition-delay:.2s}
+.sr.d3{transition-delay:.3s}
+.sr.d4{transition-delay:.4s}
+.sr.d5{transition-delay:.5s}
+
+/* ===== SHARED ATOMS ===== */
+.tag{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--teal-pale);border:1px solid var(--teal-pale2);
+  padding:5px 14px;border-radius:100px;
+  font-family:var(--fm);font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--teal);
+}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.sec-label{
+  font-family:var(--fm);font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--teal);margin-bottom:12px;
+}
+.sec-h2{
+  font-family:var(--ff);font-size:clamp(38px,4.5vw,62px);
+  color:var(--ink);line-height:1.05;
+}
+.sec-h2 em{font-style:italic;color:var(--teal)}
+.sec-sub{
+  font-size:16px;color:var(--muted);line-height:1.85;max-width:500px;
+  margin-top:14px;
+}
+
+.btn-teal{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--teal);color:#fff;
+  padding:13px 28px;font-family:var(--fm);font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;border-radius:100px;
+  transition:all .25s;cursor:pointer;border:none;
+}
+.btn-teal:hover{background:var(--teal-d);transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,122,110,.25)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:9px;
+  background:transparent;color:var(--teal);
+  border:1.5px solid var(--teal);
+  padding:12px 26px;font-family:var(--fm);font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;border-radius:100px;
+  transition:all .25s;cursor:pointer;
+}
+.btn-outline:hover{background:var(--teal);color:#fff;transform:translateY(-2px)}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:9px;
+  background:#25d366;color:#fff;
+  padding:13px 28px;font-family:var(--fm);font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;border-radius:100px;
+  transition:all .25s;border:none;cursor:pointer;
+}
+.btn-wa:hover{background:#20bc5a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+
+/* Trust badges */
+.trust-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.trust-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#fff;border:1px solid var(--border);
+  padding:7px 14px;border-radius:100px;
+  font-family:var(--fm);font-size:10px;letter-spacing:1px;color:var(--ink2);
+  box-shadow:0 2px 8px rgba(20,122,110,.06);
+}
+.trust-badge span{font-size:14px}
+
+/* ===== FOOTER ===== */
+footer{background:var(--ink);padding:72px 56px 36px}
+.ft-grid{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr;
+  gap:60px;padding-bottom:56px;
+  border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:32px;
+}
+.ft-logo{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.ft-cross{
+  width:32px;height:32px;background:var(--teal);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;
+}
+.ft-cross::before,.ft-cross::after{content:'';position:absolute;background:#fff;border-radius:2px}
+.ft-cross::before{width:3px;height:16px}
+.ft-cross::after{width:16px;height:3px}
+.ft-wm-main{font-family:var(--ff);font-size:18px;color:#fff;display:block;line-height:1.1}
+.ft-wm-sub{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(20,122,110,.7);display:block}
+.ft-desc{font-size:13px;color:rgba(255,255,255,.35);line-height:1.9;max-width:280px}
+.ft-col h4{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,245,242,.4);margin-bottom:18px}
+.ft-col ul li{margin-bottom:11px}
+.ft-col ul li a,.ft-col ul li span{font-size:13px;color:rgba(255,255,255,.35);transition:color .2s}
+.ft-col ul li a:hover{color:rgba(232,245,242,.7)}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ft-copy{font-family:var(--fm);font-size:9px;letter-spacing:1px;color:rgba(255,255,255,.18)}
+.ft-credit{font-family:var(--fm);font-size:9px;letter-spacing:1px;color:rgba(20,122,110,.4)}
+
+/* =====================
+   PAGE 1 — HOME
+   ===================== */
+.hero{
+  min-height:100vh;padding-top:var(--nav);
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--white);
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:72px 64px 72px 56px;
+}
+.hero-h1{
+  font-family:var(--ff);font-size:clamp(44px,5.5vw,76px);
+  color:var(--ink);line-height:1.02;margin:18px 0 16px;
+}
+.hero-h1 em{font-style:italic;color:var(--teal)}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.9;max-width:420px;margin-bottom:32px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.hero-right{
+  position:relative;overflow:hidden;background:var(--teal-pale);
+}
+.hero-right img{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(.85);
+  transition:transform 8s ease-out;
+}
+.hero-right img.loaded{transform:scale(1.05)}
+.hero-right::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:80px;
+  background:linear-gradient(to right,var(--white),transparent);z-index:1;
+}
+/* 5-star badge */
+.star-badge{
+  position:absolute;bottom:48px;left:50%;transform:translateX(-50%);
+  z-index:2;background:#fff;border-radius:12px;padding:18px 28px;
+  box-shadow:0 12px 40px rgba(20,122,110,.18);
+  display:flex;align-items:center;gap:14px;min-width:230px;
+}
+.sb-stars{font-size:20px;letter-spacing:2px;color:#f4a724}
+.sb-rating{font-family:var(--ff);font-size:28px;color:var(--ink);font-weight:600;line-height:1}
+.sb-info{display:flex;flex-direction:column;gap:2px}
+.sb-label{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.sb-source{font-size:12px;color:var(--muted)}
+
+/* Stats row */
+.stats-row{
+  background:var(--teal);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat-item{
+  padding:44px 20px;text-align:center;
+  border-right:1px solid rgba(255,255,255,.12);
+}
+.stat-item:last-child{border:none}
+.stat-n{font-family:var(--ff);font-size:44px;color:#fff;line-height:1}
+.stat-l{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,245,242,.55);margin-top:6px}
+
+/* Why us */
+.why-section{padding:96px 56px;background:var(--off)}
+.why-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;margin-top:56px;
+}
+.why-card{
+  background:#fff;padding:36px;border-radius:var(--r);
+  border:1px solid var(--border-l);
+  transition:box-shadow .3s,transform .3s;
+}
+.why-card:hover{box-shadow:0 12px 36px rgba(20,122,110,.1);transform:translateY(-3px)}
+.wc-icon{font-size:32px;margin-bottom:18px;display:block}
+.wc-title{font-family:var(--ff);font-size:20px;color:var(--ink);margin-bottom:8px}
+.wc-desc{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* Reviews */
+.home-reviews{padding:96px 56px;background:#fff}
+.rv-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:24px;flex-wrap:wrap}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv-card{
+  background:var(--off);border:1px solid var(--border-l);
+  padding:36px;border-radius:var(--r);
+  transition:box-shadow .3s;
+}
+.rv-card:hover{box-shadow:0 8px 28px rgba(20,122,110,.08)}
+.rv-stars{color:#f4a724;font-size:16px;letter-spacing:2px;margin-bottom:16px}
+.rv-text{font-family:var(--ff);font-size:16px;font-style:italic;color:var(--ink2);line-height:1.75;margin-bottom:20px}
+.rv-name{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.rv-source{font-family:var(--fm);font-size:9px;color:var(--teal);margin-top:3px}
+
+/* Home CTA */
+.home-cta{
+  background:var(--teal);padding:96px 56px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.hcta-h2{font-family:var(--ff);font-size:clamp(38px,4vw,60px);color:#fff;line-height:1.05;margin-bottom:18px}
+.hcta-h2 em{font-style:italic;color:rgba(232,245,242,.7)}
+.hcta-p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.85;margin-bottom:28px}
+.hcta-right{display:flex;flex-direction:column;gap:14px}
+.hcta-row{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  padding:18px 20px;border-radius:var(--r);
+}
+.hcta-icon{font-size:22px;flex-shrink:0}
+.hcta-info{}
+.hcta-info label{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,245,242,.5);display:block;margin-bottom:3px}
+.hcta-info span{font-size:14px;color:rgba(255,255,255,.8)}
+.hcta-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn-white{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:var(--teal);
+  padding:13px 26px;font-family:var(--fm);font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;border-radius:100px;
+  transition:all .25s;cursor:pointer;border:none;
+}
+.btn-white:hover{background:var(--teal-pale);transform:translateY(-2px)}
+.btn-wa-dark{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(37,211,102,.15);color:#25d366;
+  border:1.5px solid rgba(37,211,102,.3);
+  padding:12px 24px;font-family:var(--fm);font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;border-radius:100px;
+  transition:all .25s;cursor:pointer;
+}
+.btn-wa-dark:hover{background:rgba(37,211,102,.25);transform:translateY(-2px)}
+
+/* =====================
+   PAGE 2 — SERVICES
+   ===================== */
+.svc-hero{
+  padding-top:var(--nav);background:var(--teal);
+  min-height:50vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding-bottom:72px;padding-left:56px;padding-right:56px;
+}
+.svc-hero-h1{
+  font-family:var(--ff);font-size:clamp(48px,6.5vw,90px);
+  color:#fff;line-height:.95;letter-spacing:-.5px;margin:16px 0 18px;
+}
+.svc-hero-h1 em{font-style:italic;color:rgba(232,245,242,.65)}
+.svc-hero-sub{font-size:16px;color:rgba(255,255,255,.6);max-width:480px;line-height:1.85}
+.svc-body{padding:72px 56px}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.svc-card{
+  background:#fff;border:1px solid var(--border-l);
+  border-radius:var(--r);overflow:hidden;
+  transition:box-shadow .3s,transform .3s;
+}
+.svc-card:hover{box-shadow:0 16px 48px rgba(20,122,110,.1);transform:translateY(-3px)}
+.svc-card-top{
+  background:var(--teal-pale);padding:32px 36px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+.svc-icon{font-size:36px}
+.svc-num{font-family:var(--fm);font-size:11px;letter-spacing:2px;color:var(--teal)}
+.svc-card-body{padding:32px 36px}
+.svc-name{font-family:var(--ff);font-size:24px;color:var(--ink);margin-bottom:10px}
+.svc-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:20px}
+.svc-when{
+  background:var(--off);padding:16px;border-radius:4px;margin-bottom:16px;
+}
+.svc-when-label{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.svc-when-list{display:flex;flex-direction:column;gap:5px}
+.svc-point{font-size:12px;color:var(--muted);display:flex;align-items:flex-start;gap:6px}
+.svc-point::before{content:'→';color:var(--teal);flex-shrink:0;font-family:var(--fm)}
+.svc-expect{
+  border-top:1px solid var(--border-l);padding-top:16px;margin-top:16px;
+}
+.svc-expect-label{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.svc-expect-txt{font-size:12px;color:var(--muted);line-height:1.75}
+
+/* Services CTA strip */
+.svc-cta-strip{
+  background:var(--teal-pale);margin:0 56px 72px;padding:52px;
+  border-radius:var(--r);display:grid;grid-template-columns:1fr auto;
+  gap:40px;align-items:center;border:1px solid var(--teal-pale2);
+}
+.svc-strip-label{font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.svc-strip-h3{font-family:var(--ff);font-size:clamp(26px,3vw,40px);color:var(--ink);line-height:1.1;margin-bottom:10px}
+.svc-strip-p{font-size:14px;color:var(--muted);line-height:1.75}
+.svc-strip-right{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+
+/* =====================
+   PAGE 3 — ABOUT DR. WILLIS
+   ===================== */
+.about-hero{
+  padding-top:var(--nav);display:grid;
+  grid-template-columns:1fr 1fr;min-height:100vh;
+  background:#fff;
+}
+.about-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:72px 64px 72px 56px;
+}
+.about-right{position:relative;overflow:hidden;background:var(--teal-pale)}
+.about-right img{width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(.85)}
+.about-right::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:80px;
+  background:linear-gradient(to right,#fff,transparent);z-index:1;
+}
+.about-h1{font-family:var(--ff);font-size:clamp(42px,5vw,70px);color:var(--ink);line-height:1.02;margin:16px 0 16px}
+.about-h1 em{font-style:italic;color:var(--teal)}
+.about-sub{font-size:16px;color:var(--muted);line-height:1.85;max-width:420px;margin-bottom:28px}
+
+/* Dr Willis credentials */
+.credentials{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.cred-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--teal-pale);padding:12px 16px;border-radius:100px;
+  font-family:var(--fm);font-size:10px;letter-spacing:1px;color:var(--teal);
+}
+.cred-item::before{content:'✓';font-size:12px}
+
+/* Dr Willis profile section */
+.dr-profile{padding:96px 56px;background:var(--off)}
+.dr-profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.dp-img{border-radius:var(--r);overflow:hidden}
+.dp-img img{width:100%;height:500px;object-fit:cover;object-position:top;filter:saturate(.85)}
+.dp-quote{
+  background:var(--teal);padding:28px;border-radius:var(--r);margin-top:16px;
+}
+.dp-quote-text{font-family:var(--ff);font-size:18px;font-style:italic;color:#fff;line-height:1.6;margin-bottom:12px}
+.dp-quote-by{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,245,242,.6)}
+.dp-right{}
+.dp-name{font-family:var(--ff);font-size:38px;color:var(--ink);margin-bottom:6px}
+.dp-title{font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:24px}
+.dp-bio{font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:24px}
+.dp-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.dp-spec{
+  background:#fff;border:1px solid var(--border-l);
+  padding:16px;border-radius:var(--r);
+}
+.dp-spec-label{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.dp-spec-val{font-size:13px;color:var(--ink2);font-weight:500}
+
+/* Philosophy */
+.philosophy{padding:96px 56px;background:#fff}
+.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.phil-card{
+  border:1px solid var(--border-l);padding:40px 32px;border-radius:var(--r);
+  transition:background .3s;
+}
+.phil-card:hover{background:var(--off)}
+.phil-num{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--teal);margin-bottom:20px}
+.phil-title{font-family:var(--ff);font-size:22px;color:var(--ink);margin-bottom:10px}
+.phil-desc{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* Team strip */
+.team-strip{
+  background:var(--teal-pale);padding:72px 56px;
+  border-top:1px solid var(--teal-pale2);border-bottom:1px solid var(--teal-pale2);
+}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.team-card{
+  background:#fff;padding:28px;border-radius:var(--r);text-align:center;
+  border:1px solid var(--border-l);
+}
+.team-icon{font-size:36px;margin-bottom:12px;display:block}
+.team-role{font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.team-desc{font-size:12px;color:var(--muted);line-height:1.7}
+
+/* =====================
+   PAGE 4 — PATIENT INFO
+   ===================== */
+.info-hero{
+  padding-top:var(--nav);background:var(--ink);
+  min-height:48vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding-bottom:72px;padding-left:56px;padding-right:56px;
+  position:relative;overflow:hidden;
+}
+.info-hero::before{
+  content:'';position:absolute;right:-100px;top:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(20,122,110,.3),transparent 70%);
+}
+.info-h1{font-family:var(--ff);font-size:clamp(46px,6vw,84px);color:#fff;line-height:.95;margin:16px 0 18px}
+.info-h1 em{font-style:italic;color:rgba(232,245,242,.6)}
+.info-sub{font-size:15px;color:rgba(255,255,255,.5);max-width:480px;line-height:1.85}
+
+/* Info sections */
+.info-section{padding:72px 56px;background:#fff}
+.info-section.alt{background:var(--off)}
+.info-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.info-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.info-card{
+  background:#fff;border:1px solid var(--border-l);padding:32px;border-radius:var(--r);
+}
+.ic-icon{font-size:28px;margin-bottom:16px;display:block}
+.ic-title{font-family:var(--ff);font-size:20px;color:var(--ink);margin-bottom:10px}
+.ic-desc{font-size:13px;color:var(--muted);line-height:1.8}
+.bring-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.bring-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:13px;color:var(--muted);line-height:1.6;
+  padding:10px 0;border-bottom:1px solid var(--border-l);
+}
+.bring-item:last-child{border:none}
+.bring-item::before{content:'✓';color:var(--teal);font-family:var(--fm);font-size:13px;flex-shrink:0;margin-top:1px}
+
+/* Steps */
+.steps{display:flex;flex-direction:column;gap:0;margin-top:16px}
+.step{
+  display:flex;gap:20px;padding:20px 0;
+  border-bottom:1px solid var(--border-l);
+}
+.step:last-child{border:none}
+.step-n{
+  width:32px;height:32px;border-radius:50%;background:var(--teal);
+  color:#fff;font-family:var(--fm);font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;
+}
+.step-body{}
+.step-title{font-weight:600;color:var(--ink);margin-bottom:4px;font-size:14px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* Insurance highlight */
+.insurance-box{
+  background:var(--teal);padding:52px;border-radius:var(--r);
+  display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+}
+.ib-h3{font-family:var(--ff);font-size:32px;color:#fff;margin-bottom:10px}
+.ib-p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.8}
+.ib-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ib-badge{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);
+  padding:8px 16px;border-radius:100px;
+  font-family:var(--fm);font-size:10px;letter-spacing:1px;color:rgba(232,245,242,.8);
+}
+
+/* =====================
+   PAGE 5 — CONTACT / BOOK
+   ===================== */
+.book-hero{
+  padding-top:var(--nav);background:var(--white);
+  border-bottom:1px solid var(--border-l);
+  padding-bottom:64px;padding-left:56px;padding-right:56px;
+  padding-top:calc(var(--nav) + 56px);
+}
+.book-h1{font-family:var(--ff);font-size:clamp(44px,5.5vw,72px);color:var(--ink);line-height:1.02;margin:14px 0 14px}
+.book-h1 em{font-style:italic;color:var(--teal)}
+.book-body{padding:64px 56px;display:grid;grid-template-columns:1fr 1fr;gap:72px}
+
+/* Appointment form */
+.appt-form{
+  background:#fff;border:1px solid var(--border-l);
+  border-radius:var(--r);padding:48px;
+  box-shadow:0 4px 24px rgba(20,122,110,.06);
+}
+.form-title{font-family:var(--ff);font-size:28px;color:var(--ink);margin-bottom:6px}
+.form-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:32px}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.form-field label{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.form-field input,.form-field select,.form-field textarea{
+  background:var(--off);border:1.5px solid var(--border);
+  color:var(--ink);padding:12px 16px;font-family:var(--fs);font-size:14px;
+  outline:none;transition:border-color .25s;border-radius:var(--r);
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+  border-color:var(--teal);background:#fff;
+}
+.form-field select option{background:#fff}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-field textarea{resize:vertical;min-height:90px}
+.submit-btn{
+  width:100%;padding:14px;background:var(--teal);color:#fff;
+  font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  border-radius:100px;border:none;cursor:pointer;transition:all .25s;margin-top:6px;
+}
+.submit-btn:hover{background:var(--teal-d);transform:translateY(-1px)}
+.submit-btn.done{background:#0e5c52;cursor:default}
+
+/* Contact info panel */
+.contact-panel{}
+.cp-wa{
+  display:flex;align-items:center;gap:16px;
+  background:var(--ink);padding:24px;border-radius:var(--r);
+  margin-bottom:14px;text-decoration:none;cursor:pointer;
+  transition:background .25s;
+}
+.cp-wa:hover{background:var(--ink2)}
+.cp-wa-icon{font-size:28px;flex-shrink:0}
+.cp-wa-text h4{font-family:var(--ff);font-size:20px;color:#fff;margin-bottom:3px}
+.cp-wa-text p{font-size:13px;color:rgba(255,255,255,.4)}
+.cp-wa-arr{margin-left:auto;color:rgba(232,245,242,.4);font-size:20px}
+.ci-block{
+  border:1px solid var(--border-l);border-radius:var(--r);
+  padding:24px;margin-bottom:14px;display:flex;gap:16px;
+  align-items:flex-start;transition:background .25s;
+}
+.ci-block:hover{background:var(--off)}
+.ci-icon{
+  width:40px;height:40px;border-radius:50%;background:var(--teal-pale);
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.ci-label{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.ci-val{font-size:15px;color:var(--ink);font-weight:500}
+.ci-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Hours panel */
+.hours-panel{border:1px solid var(--border-l);border-radius:var(--r);padding:24px;margin-bottom:14px}
+.hours-panel h4{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+.hours-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-l);font-size:13px}
+.hours-row:last-child{border:none}
+.hours-day{color:var(--muted)}
+.hours-time{color:var(--ink);font-weight:500}
+.open-now{font-family:var(--fm);font-size:9px;letter-spacing:1px;color:#25d366;margin-top:10px;display:block}
+
+/* Map */
+.map-section{padding:0 56px 64px}
+.map-wrap{border-radius:var(--r);overflow:hidden;border:1px solid var(--border-l)}
+
+/* FAQ */
+.faq-section{padding:72px 56px;background:var(--off)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:52px}
+.faq-item{background:#fff;border:1px solid var(--border-l);border-radius:var(--r);overflow:hidden}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 24px;cursor:pointer;gap:16px;
+}
+.faq-qt{font-family:var(--ff);font-size:17px;color:var(--ink)}
+.faq-arr{color:var(--teal);font-size:20px;transition:transform .3s;font-family:var(--fm);flex-shrink:0}
+.faq-item.open .faq-arr{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.faq-a-inner{padding:0 24px 20px;font-size:13px;color:var(--muted);line-height:1.85}
+.faq-item.open .faq-a{max-height:220px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .nav-inner{padding:0 32px}
+  .nav-links,.nav-appt{display:none}
+  .hbg{display:flex}
+  .mobile-menu{padding:24px 32px}
+  .hero,.about-hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left,.about-left{padding:60px 32px}
+  .hero-right,.about-right{height:50vw;min-height:300px}
+  .hero-right::before,.about-right::before{display:none}
+  .star-badge{left:32px;transform:none}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .stat-item{border-bottom:1px solid rgba(255,255,255,.12)}
+  .why-section,.home-reviews,.home-cta,.svc-body,.dr-profile,.philosophy,.team-strip,
+  .info-section,.book-body,.faq-section,.map-section{padding-left:32px;padding-right:32px}
+  .why-grid,.rv-grid{grid-template-columns:1fr}
+  .home-cta{grid-template-columns:1fr;gap:48px}
+  .svc-hero,.info-hero,.book-hero{padding-left:32px;padding-right:32px}
+  .svc-grid{grid-template-columns:1fr}
+  .svc-cta-strip{margin:0 32px 56px;grid-template-columns:1fr;gap:24px}
+  .dr-profile-grid,.info-grid-2,.book-body{grid-template-columns:1fr;gap:40px}
+  .phil-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .info-grid-3{grid-template-columns:1fr}
+  .insurance-box{grid-template-columns:1fr;gap:24px}
+  .faq-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr;gap:32px}
+  footer{padding:56px 32px 28px}
+  .ft-bot{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media(max-width:600px){
+  .hero-h1,.about-h1,.info-h1,.book-h1{font-size:clamp(40px,13vw,56px)}
+  .stats-row{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .dp-specs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- WhatsApp floating button -->
+<a class="wa-float" href="https://wa.me/254751100606" target="_blank" aria-label="WhatsApp Quiver Medical">
+  <div class="wa-ring"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="nav-cross"></div>
+      <div class="nav-wordmark">
+        <span class="nw-main">Quiver Medical</span>
+        <span class="nw-sub">Centre · Lavington</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+      <li><a onclick="showPage('services')" data-page="services">Services</a></li>
+      <li><a onclick="showPage('about')" data-page="about">Dr. Willis</a></li>
+      <li><a onclick="showPage('info')" data-page="info">Patient Info</a></li>
+      <li><a onclick="showPage('contact')" data-page="contact">Book</a></li>
+    </ul>
+    <button class="nav-appt" onclick="showPage('contact')">Book Appointment</button>
+    <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="showPage('home');closeMobile()">Home</a>
+  <a onclick="showPage('services');closeMobile()">Services</a>
+  <a onclick="showPage('about');closeMobile()">Dr. Willis</a>
+  <a onclick="showPage('info');closeMobile()">Patient Info</a>
+  <a onclick="showPage('contact');closeMobile()">Book Appointment</a>
+  <a class="mm-cta" href="https://wa.me/254751100606" target="_blank">📲 WhatsApp Us</a>
+</div>
+
+<!-- ======================================================
+     PAGE 1 — HOME
+     ====================================================== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="tag sr"><span class="tag-dot"></span>Lavington · Nairobi · Open 7 Days</div>
+      <h1 class="hero-h1 sr d1">Care you can<br/>truly <em>trust.</em></h1>
+      <p class="hero-sub sr d2">Compassionate, expert medical care for you and your family — from GP consultations and lab diagnostics to psychiatric support and home visits. Led by Dr. Willis.</p>
+      <div class="hero-btns sr d3">
+        <button class="btn-teal" onclick="showPage('contact')">Book Appointment →</button>
+        <button class="btn-outline" onclick="showPage('services')">Our Services</button>
+      </div>
+      <div class="trust-row sr d4">
+        <div class="trust-badge"><span>⭐</span> 5.0 Google Rating</div>
+        <div class="trust-badge"><span>🏥</span> NHIF Accepted</div>
+        <div class="trust-badge"><span>🚪</span> Walk-ins Welcome</div>
+        <div class="trust-badge"><span>🏠</span> Home Visits</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img id="hero-img" src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1200&q=85&fit=crop" alt="Quiver Medical Centre Lavington"/>
+      <div class="star-badge sr">
+        <div>
+          <div class="sb-stars">★★★★★</div>
+          <div class="sb-source">43 Google Reviews</div>
+        </div>
+        <div class="sb-rating">5.0</div>
+        <div class="sb-info">
+          <span class="sb-label">Perfect Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats row -->
+  <div class="stats-row">
+    <div class="stat-item sr"><div class="stat-n">5.0★</div><div class="stat-l">Perfect Google Rating</div></div>
+    <div class="stat-item sr d1"><div class="stat-n">43</div><div class="stat-l">Verified Reviews</div></div>
+    <div class="stat-item sr d2"><div class="stat-n">7</div><div class="stat-l">Days Open Every Week</div></div>
+    <div class="stat-item sr d3"><div class="stat-n">6</div><div class="stat-l">Specialist Services</div></div>
+  </div>
+
+  <!-- Why choose Quiver -->
+  <section class="why-section">
+    <div class="sec-label sr">Why Quiver Medical</div>
+    <h2 class="sec-h2 sr d1">Six reasons patients<br/>choose us — and <em>stay.</em></h2>
+    <div class="why-grid">
+      <div class="why-card sr">
+        <span class="wc-icon">🩺</span>
+        <div class="wc-title">Led by Dr. Willis</div>
+        <div class="wc-desc">Patients consistently describe Dr. Willis as truly exceptional — with unmatched attention to detail and a rare ability to put even anxious patients completely at ease.</div>
+      </div>
+      <div class="why-card sr d1">
+        <span class="wc-icon">🧠</span>
+        <div class="wc-title">Psychiatric Support Available</div>
+        <div class="wc-desc">One of very few community clinics offering integrated mental health support alongside general practice. Your whole health, in one place.</div>
+      </div>
+      <div class="why-card sr d2">
+        <span class="wc-icon">🏠</span>
+        <div class="wc-title">Home Visits & Home Care</div>
+        <div class="wc-desc">When you can't come to us, we come to you. Ideal for elderly patients, post-discharge recovery, or sudden illness when leaving home isn't an option.</div>
+      </div>
+      <div class="why-card sr">
+        <span class="wc-icon">🔬</span>
+        <div class="wc-title">In-House Lab & Pharmacy</div>
+        <div class="wc-desc">On-site diagnostics and pharmacy means you leave with results and medication in a single visit — no running across town to multiple providers.</div>
+      </div>
+      <div class="why-card sr d1">
+        <span class="wc-icon">💳</span>
+        <div class="wc-title">NHIF Accepted</div>
+        <div class="wc-desc">We accept NHIF and work with major insurers — so excellent healthcare doesn't have to mean an unexpected bill. Walk-ins also welcome with no appointment needed.</div>
+      </div>
+      <div class="why-card sr d2">
+        <span class="wc-icon">🔁</span>
+        <div class="wc-title">Referral & Repatriation</div>
+        <div class="wc-desc">When specialist care or medical evacuation is needed, we manage the entire referral process — removing stress from an already difficult time for patients and families.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="home-reviews">
+    <div class="rv-head">
+      <div>
+        <div class="sec-label">What Patients Say</div>
+        <h2 class="sec-h2 sr">Real <em>experiences,</em><br/>real outcomes.</h2>
+      </div>
+      <div style="text-align:right" class="sr d1">
+        <div style="font-family:var(--ff);font-size:60px;color:var(--teal);line-height:1">5.0</div>
+        <div style="font-family:var(--fm);font-size:9px;letter-spacing:1.5px;color:var(--muted)">GOOGLE RATING · 43 REVIEWS</div>
+        <div style="color:#f4a724;font-size:18px;margin-top:4px">★ ★ ★ ★ ★</div>
+      </div>
+    </div>
+    <div class="rv-grid">
+      <div class="rv-card sr">
+        <div class="rv-stars">★ ★ ★ ★ ★</div>
+        <div class="rv-text">"Dr Willis is truly exceptional. I felt completely at ease from the moment I arrived. His attention to detail is unmatched — he takes the time to actually listen and understand."</div>
+        <div class="rv-name">Long-Time Patient</div>
+        <div class="rv-source">✦ Google Maps, 5 Stars</div>
+      </div>
+      <div class="rv-card sr d1">
+        <div class="rv-stars">★ ★ ★ ★ ★</div>
+        <div class="rv-text">"I have been a patient here for a long time. The team is always accommodating and so kind — my needs are always met with real swiftness. Highly recommend to anyone in Lavington."</div>
+        <div class="rv-name">Regular Patient</div>
+        <div class="rv-source">✦ Google Maps, 5 Stars</div>
+      </div>
+      <div class="rv-card sr d2">
+        <div class="rv-stars">★ ★ ★ ★ ★</div>
+        <div class="rv-text">"They came to our home when we needed home care during a sudden illness, and handled our referral without adding any stress. Exactly what you need from a doctor in a difficult moment."</div>
+        <div class="rv-name">Referred Patient</div>
+        <div class="rv-source">✦ Google Maps, 5 Stars</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Home CTA -->
+  <section class="home-cta">
+    <div>
+      <div class="sec-label" style="color:rgba(232,245,242,.6)">Your Health, Today</div>
+      <h2 class="hcta-h2 sr">Ready when<br/>you <em>are.</em></h2>
+      <p class="hcta-p sr d1">Walk-ins always welcome. For guaranteed availability or to book a home visit, reach us via WhatsApp or our booking form — we'll confirm within the hour.</p>
+      <div class="hcta-btns sr d2">
+        <button class="btn-white" onclick="showPage('contact')">Book Appointment →</button>
+        <a href="https://wa.me/254751100606" target="_blank" class="btn-wa-dark">📲 WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="hcta-right sr d1">
+      <div class="hcta-row">
+        <span class="hcta-icon">📍</span>
+        <div class="hcta-info"><label>Location</label><span>House 3, James Gichuru Road, Lavington</span></div>
+      </div>
+      <div class="hcta-row">
+        <span class="hcta-icon">🕗</span>
+        <div class="hcta-info"><label>Weekday Hours</label><span>Monday – Friday · 8:00 AM – 8:00 PM</span></div>
+      </div>
+      <div class="hcta-row">
+        <span class="hcta-icon">🕙</span>
+        <div class="hcta-info"><label>Weekend Hours</label><span>Saturday – Sunday · 9:00 AM – 4:00 PM</span></div>
+      </div>
+      <div class="hcta-row">
+        <span class="hcta-icon">📞</span>
+        <div class="hcta-info"><label>Phone / WhatsApp</label><span>+254 751 100606</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-logo"><div class="ft-cross"></div><div><span class="ft-wm-main">Quiver Medical Centre</span><span class="ft-wm-sub">Lavington · Nairobi</span></div></div>
+        <p class="ft-desc">Compassionate, expert care for you and your family. Open 7 days, NHIF accepted, walk-ins welcome. Led by Dr. Willis at House 3, James Gichuru Road, Lavington.</p>
+      </div>
+      <div class="ft-col">
+        <h4>Services</h4>
+        <ul>
+          <li><span>GP Consultation</span></li>
+          <li><span>Psychiatric Support</span></li>
+          <li><span>Lab Diagnostics</span></li>
+          <li><span>Home Care & Visits</span></li>
+          <li><span>In-House Pharmacy</span></li>
+          <li><span>Referral & Repatriation</span></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><span>House 3, James Gichuru Road</span></li>
+          <li><span>Lavington, Nairobi</span></li>
+          <li><a href="tel:+254751100606">+254 751 100606</a></li>
+          <li><a href="https://wa.me/254751100606" target="_blank">WhatsApp Us</a></li>
+          <li><span>Mon–Fri: 8AM–8PM</span></li>
+          <li><span>Sat–Sun: 9AM–4PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <p class="ft-copy">© 2025 Quiver Medical Centre. All rights reserved.</p>
+      <p class="ft-credit">✦ Website by Visuoscope Limited</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================================================
+     PAGE 2 — SERVICES
+     ====================================================== -->
+<div class="page" id="page-services">
+
+  <div class="svc-hero">
+    <div class="tag" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:rgba(232,245,242,.8)"><span class="tag-dot" style="background:rgba(232,245,242,.8)"></span>Comprehensive Medical Services</div>
+    <h1 class="svc-hero-h1">Expert care<br/>for every<br/><em>need.</em></h1>
+    <p class="svc-hero-sub">Six integrated services under one roof — from everyday GP consultations to psychiatric support and home care. Everything your family's health could require.</p>
+  </div>
+
+  <div class="svc-body">
+    <div class="svc-grid">
+
+      <div class="svc-card sr">
+        <div class="svc-card-top">
+          <span class="svc-icon">🩺</span>
+          <span class="svc-num">01</span>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-name">GP Consultation</div>
+          <div class="svc-desc">Comprehensive general practice consultations with Dr. Willis and team. Whether it's a routine check-up, acute illness, chronic condition management or a second opinion — thorough, unhurried care every time.</div>
+          <div class="svc-when">
+            <div class="svc-when-label">When to Come</div>
+            <div class="svc-when-list">
+              <div class="svc-point">Fever, infections, fatigue or persistent symptoms</div>
+              <div class="svc-point">Routine annual check-up or health screening</div>
+              <div class="svc-point">Chronic condition review (diabetes, hypertension)</div>
+              <div class="svc-point">Prescriptions, sick notes or medical certificates</div>
+            </div>
+          </div>
+          <div class="svc-expect">
+            <div class="svc-expect-label">What to Expect</div>
+            <div class="svc-expect-txt">A thorough consultation — Dr. Willis takes the time to understand your history, symptoms and lifestyle before any diagnosis. Prescriptions issued same day if needed. Lab work and pharmacy on-site.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card sr d1">
+        <div class="svc-card-top">
+          <span class="svc-icon">🧠</span>
+          <span class="svc-num">02</span>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-name">Psychiatric Support</div>
+          <div class="svc-desc">Integrated mental health support for conditions including anxiety, depression, stress disorders, sleep disturbance and mood disorders — in a private, compassionate environment without stigma.</div>
+          <div class="svc-when">
+            <div class="svc-when-label">When to Come</div>
+            <div class="svc-when-list">
+              <div class="svc-point">Persistent anxiety, worry or panic</div>
+              <div class="svc-point">Low mood, depression or emotional exhaustion</div>
+              <div class="svc-point">Sleep problems or burnout</div>
+              <div class="svc-point">Seeking mental health support for yourself or family</div>
+            </div>
+          </div>
+          <div class="svc-expect">
+            <div class="svc-expect-label">What to Expect</div>
+            <div class="svc-expect-txt">A private, confidential consultation in a calm environment. Evaluation, management plan and follow-up scheduled. Medication reviewed or initiated where appropriate. Referral to specialist if required.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card sr">
+        <div class="svc-card-top">
+          <span class="svc-icon">🔬</span>
+          <span class="svc-num">03</span>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-name">Lab Diagnostics</div>
+          <div class="svc-desc">On-site laboratory diagnostics for accurate, fast results without the inconvenience of travelling to an external facility. From blood panels to urinalysis and beyond — results same day where possible.</div>
+          <div class="svc-when">
+            <div class="svc-when-label">When to Come</div>
+            <div class="svc-when-list">
+              <div class="svc-point">Routine blood work or annual screening panels</div>
+              <div class="svc-point">Investigating specific symptoms or infections</div>
+              <div class="svc-point">Monitoring chronic conditions like diabetes or thyroid</div>
+              <div class="svc-point">Pre-travel health testing</div>
+            </div>
+          </div>
+          <div class="svc-expect">
+            <div class="svc-expect-label">What to Expect</div>
+            <div class="svc-expect-txt">Sample collected on-site, processed in our in-house lab. Results reviewed by Dr. Willis and communicated with a clear explanation of what they mean for your health.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card sr d1">
+        <div class="svc-card-top">
+          <span class="svc-icon">🏠</span>
+          <span class="svc-num">04</span>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-name">Home Care & Visits</div>
+          <div class="svc-desc">When illness, mobility or age makes travelling to the clinic difficult, we come to you. Professional medical care delivered in the comfort and familiarity of your own home — with the same standard as an in-clinic visit.</div>
+          <div class="svc-when">
+            <div class="svc-when-label">When to Arrange</div>
+            <div class="svc-when-list">
+              <div class="svc-point">Sudden illness when leaving home is not feasible</div>
+              <div class="svc-point">Elderly or mobility-limited patients</div>
+              <div class="svc-point">Post-discharge monitoring after hospital stay</div>
+              <div class="svc-point">Ongoing home care for chronic or palliative patients</div>
+            </div>
+          </div>
+          <div class="svc-expect">
+            <div class="svc-expect-label">What to Expect</div>
+            <div class="svc-expect-txt">Call or WhatsApp to arrange. We confirm availability and estimated arrival time. The doctor brings necessary equipment for examination, basic diagnostics and can prescribe medication dispensed from our pharmacy.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card sr">
+        <div class="svc-card-top">
+          <span class="svc-icon">💊</span>
+          <span class="svc-num">05</span>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-name">In-House Pharmacy</div>
+          <div class="svc-desc">Prescriptions filled on-site, no external pharmacy needed. A well-stocked in-house pharmacy means your medication is ready before you leave the building — saving time and making your visit truly end-to-end.</div>
+          <div class="svc-when">
+            <div class="svc-when-label">Available For</div>
+            <div class="svc-when-list">
+              <div class="svc-point">All prescriptions issued at Quiver Medical</div>
+              <div class="svc-point">Common over-the-counter medications</div>
+              <div class="svc-point">Ongoing prescriptions for chronic conditions</div>
+            </div>
+          </div>
+          <div class="svc-expect">
+            <div class="svc-expect-label">What to Expect</div>
+            <div class="svc-expect-txt">After your consultation, your prescription is sent directly to the pharmacy. The pharmacist provides dosage instructions and answers any questions. No additional queues or separate trips needed.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card sr d1">
+        <div class="svc-card-top">
+          <span class="svc-icon">✈️</span>
+          <span class="svc-num">06</span>
+        </div>
+        <div class="svc-card-body">
+          <div class="svc-name">Referral & Repatriation</div>
+          <div class="svc-desc">When specialist care or medical evacuation is required, Quiver Medical manages the entire process — coordinating with specialists, arranging documentation and liaising with insurance to ensure a smooth, stress-free transition.</div>
+          <div class="svc-when">
+            <div class="svc-when-label">When Required</div>
+            <div class="svc-when-list">
+              <div class="svc-point">Conditions requiring specialist or hospital care</div>
+              <div class="svc-point">Medical evacuation abroad or repatriation to Nairobi</div>
+              <div class="svc-point">Second opinion arrangements</div>
+              <div class="svc-point">Insurance pre-authorisation and documentation</div>
+            </div>
+          </div>
+          <div class="svc-expect">
+            <div class="svc-expect-label">What to Expect</div>
+            <div class="svc-expect-txt">Dr. Willis personally reviews your case and coordinates referrals. We prepare medical summaries, liaise with receiving facilities, and ensure continuity of care. Your family is kept informed throughout.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA strip -->
+  <div class="svc-cta-strip sr">
+    <div>
+      <div class="svc-strip-label">NHIF · Walk-ins · All Insurers</div>
+      <h3 class="svc-strip-h3">Ready to book?<br/>We're <em>open today.</em></h3>
+      <p class="svc-strip-p">Walk-ins always welcome. Book ahead for home visits, psychiatric appointments or to see Dr. Willis specifically. We respond within the hour.</p>
+    </div>
+    <div class="svc-strip-right">
+      <button class="btn-teal" onclick="showPage('contact')">Book Appointment →</button>
+      <a href="https://wa.me/254751100606" target="_blank" class="btn-wa">📲 WhatsApp</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-logo"><div class="ft-cross"></div><div><span class="ft-wm-main">Quiver Medical Centre</span><span class="ft-wm-sub">Lavington · Nairobi</span></div></div>
+        <p class="ft-desc">Six services, one address, one team that truly cares. NHIF accepted. Open 7 days a week.</p>
+      </div>
+      <div class="ft-col"><h4>Navigate</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">Dr. Willis</a></li><li><a onclick="showPage('info')">Patient Info</a></li><li><a onclick="showPage('contact')">Book</a></li></ul></div>
+      <div class="ft-col"><h4>Contact</h4><ul><li><span>House 3, James Gichuru Rd, Lavington</span></li><li><a href="tel:+254751100606">+254 751 100606</a></li><li><a href="https://wa.me/254751100606" target="_blank">WhatsApp Us</a></li><li><span>Mon–Fri 8AM–8PM · Sat–Sun 9AM–4PM</span></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <p class="ft-copy">© 2025 Quiver Medical Centre. All rights reserved.</p>
+      <p class="ft-credit">✦ Website by Visuoscope Limited</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================================================
+     PAGE 3 — ABOUT DR. WILLIS
+     ====================================================== -->
+<div class="page" id="page-about">
+
+  <section class="about-hero">
+    <div class="about-left">
+      <div class="tag sr"><span class="tag-dot"></span>Meet Your Doctor</div>
+      <h1 class="about-h1 sr d1">The doctor<br/>patients<br/><em>trust.</em></h1>
+      <p class="about-sub sr d2">Dr. Willis leads Quiver Medical Centre with a rare combination of clinical expertise, genuine warmth and an unwavering commitment to patient-centred care.</p>
+      <div class="credentials sr d3">
+        <div class="cred-item">General Practitioner · Lavington, Nairobi</div>
+        <div class="cred-item">Psychiatric & Mental Health Support</div>
+        <div class="cred-item">Referral & Home Care Specialist</div>
+        <div class="cred-item">NHIF & Insurance Provider</div>
+      </div>
+    </div>
+    <div class="about-right">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=900&q=85&fit=crop&crop=top" alt="Dr Willis — Quiver Medical Centre"/>
+    </div>
+  </section>
+
+  <!-- Dr Willis profile -->
+  <section class="dr-profile">
+    <div class="dr-profile-grid">
+      <div>
+        <div class="dp-img">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=85&fit=crop&crop=top" alt="Doctor consultation Quiver Medical"/>
+        </div>
+        <div class="dp-quote">
+          <div class="dp-quote-text">"A doctor who truly listens — who sees the person, not just the patient."</div>
+          <div class="dp-quote-by">✦ Recurring patient sentiment, Google Reviews</div>
+        </div>
+      </div>
+      <div class="dp-right">
+        <div class="sec-label">Dr. Willis</div>
+        <div class="dp-name">Your Lead Physician</div>
+        <div class="dp-title">General Practitioner & Psychiatric Support · Quiver Medical Centre</div>
+        <p class="dp-bio">Dr. Willis has built Quiver Medical Centre on a deceptively simple philosophy: medicine works best when patients feel genuinely heard. In an era of rushed appointments and impersonal clinics, Quiver under Dr. Willis's leadership is conspicuously different.</p>
+        <p class="dp-bio">Patients who've experienced care abroad — in London, across Europe and beyond — consistently say that Quiver matches what they expect from the best international practices. That's not an accident. It's the result of rigorous standards applied with personal warmth.</p>
+        <p class="dp-bio">With expertise spanning general practice, psychiatric and mental health support, home care, complex referrals and repatriation, Dr. Willis brings a breadth of capability rarely found in a single community clinic.</p>
+        <div class="dp-specs">
+          <div class="dp-spec"><div class="dp-spec-label">Speciality</div><div class="dp-spec-val">General Practice & Psychiatry</div></div>
+          <div class="dp-spec"><div class="dp-spec-label">Location</div><div class="dp-spec-val">Lavington, Nairobi</div></div>
+          <div class="dp-spec"><div class="dp-spec-label">Rating</div><div class="dp-spec-val">5.0★ · 43 Google Reviews</div></div>
+          <div class="dp-spec"><div class="dp-spec-label">Insurance</div><div class="dp-spec-val">NHIF + Major Insurers</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="philosophy">
+    <div class="sec-label sr">The Quiver Philosophy</div>
+    <h2 class="sec-h2 sr d1">Medicine the way<br/>it <em>should be.</em></h2>
+    <p class="sec-sub sr d2">Three principles guide every decision, every consultation and every interaction at Quiver Medical Centre.</p>
+    <div class="phil-grid">
+      <div class="phil-card sr">
+        <div class="phil-num">01</div>
+        <div class="phil-title">Listen First</div>
+        <div class="phil-desc">The best medical outcome starts with understanding the person, not just the symptom. At Quiver, consultations are never rushed. Dr. Willis takes the time — genuinely — to hear what you're experiencing.</div>
+      </div>
+      <div class="phil-card sr d1">
+        <div class="phil-num">02</div>
+        <div class="phil-title">Whole-Person Care</div>
+        <div class="phil-desc">Your physical health and your mental health are not separate concerns. Quiver's integration of GP and psychiatric support reflects a belief that true wellbeing addresses the whole person — body and mind.</div>
+      </div>
+      <div class="phil-card sr d2">
+        <div class="phil-num">03</div>
+        <div class="phil-title">Continuity Matters</div>
+        <div class="phil-desc">The best healthcare happens when your doctor knows your history, your family, your lifestyle. Quiver is built for long-term patient relationships — not one-off consultations.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team-strip">
+    <div class="sec-label sr">Our Team</div>
+    <h2 class="sec-h2 sr d1">Every role.<br/>One <em>standard.</em></h2>
+    <div class="team-grid">
+      <div class="team-card sr">
+        <span class="team-icon">🩺</span>
+        <div class="team-role">Lead Physician</div>
+        <div class="team-desc">Dr. Willis — GP and psychiatric support lead. The cornerstone of Quiver's care and the reason patients keep coming back.</div>
+      </div>
+      <div class="team-card sr d1">
+        <span class="team-icon">🔬</span>
+        <div class="team-role">Laboratory</div>
+        <div class="team-desc">Qualified lab technicians running our in-house diagnostics — fast, accurate results reviewed by Dr. Willis same day.</div>
+      </div>
+      <div class="team-card sr d2">
+        <span class="team-icon">💊</span>
+        <div class="team-role">Pharmacy</div>
+        <div class="team-desc">On-site pharmacist ensures correct dispensing, dosage counselling and medication management — right after your consultation.</div>
+      </div>
+      <div class="team-card sr d3">
+        <span class="team-icon">💙</span>
+        <div class="team-role">Patient Care</div>
+        <div class="team-desc">Our front-of-house and care coordination team — the warm, accommodating faces who ensure every visit runs smoothly and swiftly.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-logo"><div class="ft-cross"></div><div><span class="ft-wm-main">Quiver Medical Centre</span><span class="ft-wm-sub">Lavington · Nairobi</span></div></div>
+        <p class="ft-desc">Led by Dr. Willis — a physician whose patients describe him as truly exceptional. Accepting new patients now.</p>
+      </div>
+      <div class="ft-col"><h4>Navigate</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('info')">Patient Info</a></li><li><a onclick="showPage('contact')">Book</a></li></ul></div>
+      <div class="ft-col"><h4>Contact</h4><ul><li><span>House 3, James Gichuru Rd</span></li><li><span>Lavington, Nairobi</span></li><li><a href="tel:+254751100606">+254 751 100606</a></li><li><span>Mon–Fri 8AM–8PM</span></li><li><span>Sat–Sun 9AM–4PM</span></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <p class="ft-copy">© 2025 Quiver Medical Centre. All rights reserved.</p>
+      <p class="ft-credit">✦ Website by Visuoscope Limited</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================================================
+     PAGE 4 — PATIENT INFO
+     ====================================================== -->
+<div class="page" id="page-info">
+
+  <div class="info-hero">
+    <div class="tag" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:rgba(232,245,242,.7)"><span class="tag-dot" style="background:rgba(232,245,242,.7)"></span>Everything You Need to Know</div>
+    <h1 class="info-h1">Your visit,<br/><em>made easy.</em></h1>
+    <p class="info-sub">A practical guide to visiting Quiver Medical — what to bring, how NHIF works, how home visits are arranged, and what to expect as a new patient.</p>
+  </div>
+
+  <!-- What to bring -->
+  <section class="info-section">
+    <div class="info-grid-2">
+      <div>
+        <div class="sec-label sr">Before Your Visit</div>
+        <h2 class="sec-h2 sr d1" style="font-size:clamp(32px,3.5vw,50px)">What to<br/><em>bring.</em></h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.85;margin-top:14px" class="sr d2">Coming prepared makes your consultation smoother and ensures Dr. Willis can give you the most complete care. Here's what to have ready.</p>
+        <div class="bring-list sr d3">
+          <div class="bring-item">National ID, Passport or any valid photo ID</div>
+          <div class="bring-item">NHIF card or private insurance card (if applicable)</div>
+          <div class="bring-item">List of current medications or bring the packaging</div>
+          <div class="bring-item">Any previous test results, scans or hospital letters</div>
+          <div class="bring-item">Details of known allergies or past reactions</div>
+          <div class="bring-item">Referral letter if sent by another provider</div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:16px;padding:14px;background:var(--teal-pale);border-radius:var(--r);border-left:3px solid var(--teal)" class="sr d4">
+          <strong>Walk-ins welcome:</strong> Don't have everything? Come anyway. We'll work with what you have. No appointment necessary for GP consultations.
+        </p>
+      </div>
+      <div>
+        <div class="sec-label sr">New Patients</div>
+        <h2 class="sec-h2 sr d1" style="font-size:clamp(32px,3.5vw,50px)">First visit<br/><em>guide.</em></h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.85;margin-top:14px" class="sr d2">Here's exactly what happens when you visit Quiver Medical for the first time.</p>
+        <div class="steps sr d3">
+          <div class="step"><div class="step-n">1</div><div class="step-body"><div class="step-title">Arrive & Check In</div><div class="step-desc">Walk in or present for your appointment. Our team registers you and takes basic details. No lengthy paperwork.</div></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-body"><div class="step-title">Vitals Taken</div><div class="step-desc">Blood pressure, temperature, weight and oxygen levels recorded before your consultation.</div></div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-body"><div class="step-title">Consultation with Dr. Willis</div><div class="step-desc">A thorough, unhurried consultation. Your history, symptoms and concerns discussed fully.</div></div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-body"><div class="step-title">Lab Work if Needed</div><div class="step-desc">Any required tests done on-site. Results reviewed same day where possible.</div></div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-body"><div class="step-title">Prescription & Pharmacy</div><div class="step-desc">Prescription filled in our in-house pharmacy. Leave with your medication and clear instructions.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insurance -->
+  <section class="info-section alt">
+    <div class="sec-label sr">Insurance & Payment</div>
+    <h2 class="sec-h2 sr d1">NHIF accepted.<br/><em>Fully covered.</em></h2>
+    <p class="sec-sub sr d2">Quality healthcare shouldn't mean an unexpected bill. We've made it easy.</p>
+    <div style="margin-top:48px" class="sr d3">
+      <div class="insurance-box">
+        <div>
+          <h3 class="ib-h3">NHIF & Major Insurers</h3>
+          <p class="ib-p">Quiver Medical Centre is registered with NHIF and works with most major private insurance providers in Kenya. Present your card at check-in and we handle the rest — pre-authorisations, claims submissions and billing.</p>
+          <div class="ib-badges">
+            <span class="ib-badge">✓ NHIF Registered</span>
+            <span class="ib-badge">✓ Private Insurance</span>
+            <span class="ib-badge">✓ Cash Accepted</span>
+            <span class="ib-badge">✓ M-Pesa</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-white" onclick="showPage('contact')">Book with Insurance →</button>
+        </div>
+      </div>
+    </div>
+    <div class="info-grid-3" style="margin-top:24px">
+      <div class="info-card sr">
+        <span class="ic-icon">🏥</span>
+        <div class="ic-title">Using NHIF</div>
+        <div class="ic-desc">Bring your NHIF card to your appointment. We verify benefits on arrival and process your claim directly — you pay only any applicable co-payment or excluded services.</div>
+      </div>
+      <div class="info-card sr d1">
+        <span class="ic-icon">📋</span>
+        <div class="ic-title">Private Insurance</div>
+        <div class="ic-desc">We work with most corporate and individual health plans. Call ahead to confirm your insurer is on our panel. We handle pre-authorisation requests on your behalf.</div>
+      </div>
+      <div class="info-card sr d2">
+        <span class="ic-icon">💳</span>
+        <div class="ic-title">Self-Pay & M-Pesa</div>
+        <div class="ic-desc">Cash, M-Pesa and card payments accepted. Consultation fees are transparent and communicated upfront — no surprise billing. Ask our team for the current fee schedule.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Home Visits -->
+  <section class="info-section">
+    <div class="info-grid-2">
+      <div>
+        <div class="sec-label sr">Home Care</div>
+        <h2 class="sec-h2 sr d1" style="font-size:clamp(32px,3.5vw,50px)">We come<br/>to <em>you.</em></h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.85;margin-top:14px;margin-bottom:24px" class="sr d2">Quiver Medical Centre offers professional home visits for patients who are unable to travel to the clinic. The same standard of care, delivered at your door.</p>
+        <div class="steps sr d3">
+          <div class="step"><div class="step-n">1</div><div class="step-body"><div class="step-title">Contact Us</div><div class="step-desc">WhatsApp or call +254 751 100606. Describe the situation — our team assesses whether a home visit is appropriate.</div></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-body"><div class="step-title">Schedule & Confirm</div><div class="step-desc">We confirm availability and an estimated arrival window. Home visits are subject to scheduling and Lavington/surrounding areas.</div></div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-body"><div class="step-title">Doctor Arrives</div><div class="step-desc">Dr. Willis or senior team member arrives with examination equipment, diagnostic tools and access to our pharmacy for prescriptions.</div></div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-body"><div class="step-title">Follow-Up Arranged</div><div class="step-desc">After the visit, follow-up appointments, referrals or ongoing home care are arranged based on the patient's needs.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-label sr">Referral & Repatriation</div>
+        <h2 class="sec-h2 sr d1" style="font-size:clamp(32px,3.5vw,50px)">Specialist<br/>care, <em>arranged.</em></h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.85;margin-top:14px;margin-bottom:24px" class="sr d2">When you need care beyond what our clinic provides, we manage your referral from start to finish — so you never have to navigate the system alone.</p>
+        <div class="info-grid-3" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:0" class="sr d3">
+          <div class="info-card">
+            <span class="ic-icon">🏨</span>
+            <div class="ic-title">Hospital Referrals</div>
+            <div class="ic-desc">Coordinated referrals to specialist consultants and hospitals across Nairobi — with full documentation and care handover.</div>
+          </div>
+          <div class="info-card">
+            <span class="ic-icon">✈️</span>
+            <div class="ic-title">Medical Repatriation</div>
+            <div class="ic-desc">Flying home for treatment or receiving a patient from abroad? We manage the logistics, paperwork and receiving care.</div>
+          </div>
+          <div class="info-card">
+            <span class="ic-icon">📄</span>
+            <div class="ic-title">Insurance Pre-Auth</div>
+            <div class="ic-desc">We submit pre-authorisation requests and liaise with insurers on your behalf — removing one more stress from a difficult situation.</div>
+          </div>
+          <div class="info-card">
+            <span class="ic-icon">🔗</span>
+            <div class="ic-title">Continuity of Care</div>
+            <div class="ic-desc">After referral, we stay involved — receiving updates from specialists and ensuring follow-up care back at Quiver is seamless.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-logo"><div class="ft-cross"></div><div><span class="ft-wm-main">Quiver Medical Centre</span><span class="ft-wm-sub">Lavington · Nairobi</span></div></div>
+        <p class="ft-desc">NHIF accepted. Walk-ins welcome. Home visits available. Open 7 days at House 3, James Gichuru Road, Lavington.</p>
+      </div>
+      <div class="ft-col"><h4>Navigate</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('about')">Dr. Willis</a></li><li><a onclick="showPage('contact')">Book</a></li></ul></div>
+      <div class="ft-col"><h4>Contact</h4><ul><li><span>House 3, James Gichuru Rd, Lavington</span></li><li><a href="tel:+254751100606">+254 751 100606</a></li><li><a href="https://wa.me/254751100606" target="_blank">WhatsApp Us</a></li><li><span>Mon–Fri 8AM–8PM · Sat–Sun 9AM–4PM</span></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <p class="ft-copy">© 2025 Quiver Medical Centre. All rights reserved.</p>
+      <p class="ft-credit">✦ Website by Visuoscope Limited</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================================================
+     PAGE 5 — BOOK / CONTACT
+     ====================================================== -->
+<div class="page" id="page-contact">
+
+  <div class="book-hero">
+    <div class="tag sr"><span class="tag-dot"></span>Book an Appointment</div>
+    <h1 class="book-h1 sr d1">Let's get you<br/>seen by <em>Dr. Willis.</em></h1>
+    <p style="font-size:16px;color:var(--muted);line-height:1.85;max-width:480px;margin-top:12px" class="sr d2">Fill in the form below and we'll confirm your appointment within the hour. Walk-ins also always welcome — no form needed.</p>
+    <div class="trust-row sr d3">
+      <div class="trust-badge"><span>⭐</span> 5.0 Google Rating</div>
+      <div class="trust-badge"><span>🏥</span> NHIF Accepted</div>
+      <div class="trust-badge"><span>🚪</span> Walk-ins Welcome</div>
+      <div class="trust-badge"><span>📲</span> WhatsApp Booking</div>
+    </div>
+  </div>
+
+  <div class="book-body">
+    <!-- Form -->
+    <div class="appt-form sr">
+      <div class="form-title">Book Your Appointment</div>
+      <div class="form-sub">We confirm all bookings within the hour via WhatsApp or phone call.</div>
+      <form id="bookForm">
+        <div class="form-field">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" placeholder="+254 7XX XXX XXX" required/>
+          </div>
+          <div class="form-field">
+            <label>Email (Optional)</label>
+            <input type="email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Service Needed</label>
+          <select required>
+            <option value="" disabled selected>Select a service...</option>
+            <option>GP Consultation</option>
+            <option>Psychiatric Support</option>
+            <option>Lab Diagnostics</option>
+            <option>Home Visit / Home Care</option>
+            <option>Pharmacy Prescription Refill</option>
+            <option>Referral & Repatriation</option>
+            <option>Not sure — general appointment</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Preferred Date</label>
+            <input type="date" required/>
+          </div>
+          <div class="form-field">
+            <label>Preferred Time</label>
+            <select>
+              <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option>
+              <option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option>
+              <option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option>
+              <option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Insurance / NHIF</label>
+          <select>
+            <option>NHIF</option>
+            <option>Private Insurance</option>
+            <option>Self-Pay / Cash</option>
+            <option>M-Pesa</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Notes or Special Requests (Optional)</label>
+          <textarea placeholder="E.g. home visit request, specific symptoms, home address for visits..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Confirm Appointment →</button>
+      </form>
+    </div>
+
+    <!-- Contact info -->
+    <div class="sr d1">
+      <a href="https://wa.me/254751100606" target="_blank" class="cp-wa">
+        <span class="cp-wa-icon">📲</span>
+        <div class="cp-wa-text">
+          <h4>Chat on WhatsApp</h4>
+          <p>+254 751 100606 · Fast response, easy booking</p>
+        </div>
+        <span class="cp-wa-arr">→</span>
+      </a>
+
+      <div class="ci-block">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-label">Location</div>
+          <div class="ci-val">House 3, James Gichuru Road</div>
+          <div class="ci-sub">Lavington, Nairobi, Kenya</div>
+        </div>
+      </div>
+
+      <div class="ci-block">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-val"><a href="tel:+254751100606" style="color:inherit">+254 751 100606</a></div>
+          <div class="ci-sub">Call or WhatsApp anytime during hours</div>
+        </div>
+      </div>
+
+      <div class="hours-panel">
+        <h4>Opening Hours</h4>
+        <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">8:00 AM – 8:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 4:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">9:00 AM – 4:00 PM</span></div>
+        <span class="open-now">✦ Walk-ins welcome during all opening hours</span>
+      </div>
+
+      <div class="ci-block">
+        <div class="ci-icon">🗺️</div>
+        <div>
+          <div class="ci-label">Get Directions</div>
+          <div class="ci-val"><a href="https://maps.google.com/?q=James+Gichuru+Road+Lavington+Nairobi" target="_blank" style="color:var(--teal)">Open in Google Maps →</a></div>
+          <div class="ci-sub">House 3, James Gichuru Road · Lavington</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div class="map-section sr">
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.836!2d36.7742!3d-1.2796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f17a4b4567890%3A0xabcdef1234567890!2sJames%20Gichuru%20Road%2C%20Lavington%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1711000000000"
+        width="100%" height="380" style="border:0;filter:grayscale(.15) contrast(1.05);"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Quiver Medical Centre — James Gichuru Road, Lavington Nairobi">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="sec-label sr">Common Questions</div>
+    <h2 class="sec-h2 sr d1">Frequently asked<br/><em>questions.</em></h2>
+    <div class="faq-grid">
+      <div class="faq-item sr">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt">Do I need an appointment to visit?</span>
+          <span class="faq-arr">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">No — walk-ins are always welcome at Quiver Medical Centre during opening hours. For specific appointments with Dr. Willis, psychiatric consultations or home visits, booking in advance via WhatsApp or the form above ensures you get your preferred time. We respond within the hour.</div></div>
+      </div>
+      <div class="faq-item sr d1">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt">Do you accept NHIF?</span>
+          <span class="faq-arr">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Yes, Quiver Medical Centre is NHIF registered and accepts NHIF for covered services. We also work with most major private insurance providers. Bring your NHIF or insurance card at check-in and we handle the claims process. Cash, card and M-Pesa are also accepted for self-pay patients.</div></div>
+      </div>
+      <div class="faq-item sr d2">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt">Can I arrange a home visit?</span>
+          <span class="faq-arr">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. WhatsApp or call +254 751 100606 and describe the situation. Our team will assess whether a home visit is appropriate and confirm availability. Home visits cover Lavington and surrounding areas. The doctor brings examination equipment and can issue prescriptions on-site.</div></div>
+      </div>
+      <div class="faq-item sr d3">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt">What are your opening hours?</span>
+          <span class="faq-arr">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Monday to Friday we are open from 8:00 AM to 8:00 PM. On Saturdays and Sundays we are open from 9:00 AM to 4:00 PM. We are open every week including most public holidays — WhatsApp us to confirm on specific holidays.</div></div>
+      </div>
+      <div class="faq-item sr">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt">Does Quiver offer psychiatric support?</span>
+          <span class="faq-arr">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Yes — this is one of Quiver Medical's distinguishing services. Dr. Willis provides integrated psychiatric and mental health support for conditions including anxiety, depression, stress disorders and mood issues. Consultations are private, confidential and completely non-judgmental. Book in advance for a psychiatric appointment.</div></div>
+      </div>
+      <div class="faq-item sr d1">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt">How does referral to a specialist work?</span>
+          <span class="faq-arr">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">If Dr. Willis determines you need specialist or hospital care, we manage the referral from end to end — identifying the right specialist, preparing your medical documentation, submitting insurance pre-authorisations and ensuring the receiving provider has everything they need. You are never left to navigate this alone.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-logo"><div class="ft-cross"></div><div><span class="ft-wm-main">Quiver Medical Centre</span><span class="ft-wm-sub">Lavington · Nairobi</span></div></div>
+        <p class="ft-desc">Ready when you are. Walk in, call or WhatsApp. Quality care, every time.</p>
+      </div>
+      <div class="ft-col"><h4>Navigate</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('services')">Services</a></li><li><a onclick="showPage('about')">Dr. Willis</a></li><li><a onclick="showPage('info')">Patient Info</a></li></ul></div>
+      <div class="ft-col"><h4>Contact</h4><ul><li><span>House 3, James Gichuru Rd</span></li><li><span>Lavington, Nairobi</span></li><li><a href="tel:+254751100606">+254 751 100606</a></li><li><a href="https://wa.me/254751100606" target="_blank">WhatsApp Us</a></li><li><span>Mon–Fri 8AM–8PM · Sat–Sun 9AM–4PM</span></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <p class="ft-copy">© 2025 Quiver Medical Centre. All rights reserved.</p>
+      <p class="ft-credit">✦ Website by Visuoscope Limited</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// PAGE NAVIGATION
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('data-page')===name);
+  });
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(initSR,60);
+}
+
+// MOBILE MENU
+const hbg=document.getElementById('hbg');
+const mm=document.getElementById('mobile-menu');
+hbg.addEventListener('click',()=>{
+  hbg.classList.toggle('open');
+  mm.classList.toggle('open');
+});
+function closeMobile(){hbg.classList.remove('open');mm.classList.remove('open')}
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>30);
+},{passive:true});
+
+// SCROLL REVEAL
+function initSR(){
+  const page=document.querySelector('.page.active');
+  if(!page)return;
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}
+    });
+  },{threshold:0.07});
+  page.querySelectorAll('.sr:not(.in)').forEach(el=>obs.observe(el));
+}
+initSR();
+
+// HERO IMAGE
+const hi=document.getElementById('hero-img');
+if(hi){if(hi.complete)hi.classList.add('loaded');else hi.onload=()=>hi.classList.add('loaded');}
+
+// BOOKING FORM
+const bf=document.getElementById('bookForm');
+if(bf){
+  bf.addEventListener('submit',function(e){
+    e.preventDefault();
+    const btn=document.getElementById('submitBtn');
+    btn.textContent='✓ Appointment confirmed — we\'ll be in touch within the hour!';
+    btn.classList.add('done');
+    btn.disabled=true;
+    this.reset();
+  });
+}
+
+// FAQ
+function toggleFaq(el){
+  const item=el.closest('.faq-item');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(f=>f.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+// MIN DATE
+document.querySelectorAll('input[type="date"]').forEach(d=>{
+  d.setAttribute('min',new Date().toISOString().split('T')[0]);
+});
+</script>
+</body>
+</html>
